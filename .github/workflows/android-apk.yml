@@ -49,7 +49,6 @@ jobs:
 
       - name: Install Godot
         env:
-          PATH: ${{ github.workspace }}/.tools/godot:${{ env.PATH }}
         run: |
           if [ ! -x "$GODOT_HOME/godot" ]; then
             ./tools/setup_godot.sh
@@ -81,7 +80,6 @@ jobs:
 
       - name: Build signed APK
         env:
-          PATH: ${{ github.workspace }}/.tools/godot:${{ github.workspace }}/.tools/android-sdk/platform-tools:${{ github.workspace }}/.tools/android-sdk/cmdline-tools/latest/bin:${{ github.workspace }}/.tools/android-sdk/build-tools/35.0.1:${{ env.PATH }}
           GODOT_ANDROID_KEYSTORE_RELEASE_PATH: ${{ github.workspace }}/.ci-secrets/stickman-arena-release.jks
           GODOT_ANDROID_KEYSTORE_RELEASE_USER: ${{ secrets.ANDROID_KEYSTORE_ALIAS }}
           GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
