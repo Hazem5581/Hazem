@@ -1,0 +1,22 @@
+{
+  "name": "Stickman Arena Android Build",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "17",
+      "installMaven": false,
+      "installGradle": false
+    },
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "containerEnv": {
+    "ANDROID_HOME": "/workspaces/.stickman-arena-tools/android-sdk",
+    "ANDROID_SDK_ROOT": "/workspaces/.stickman-arena-tools/android-sdk",
+    "GODOT_HOME": "/workspaces/.stickman-arena-tools/godot"
+  },
+  "remoteEnv": {
+    "PATH": "${containerEnv:PATH}:/workspaces/.stickman-arena-tools/godot:/workspaces/.stickman-arena-tools/android-sdk/platform-tools:/workspaces/.stickman-arena-tools/android-sdk/cmdline-tools/latest/bin"
+  },
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y --no-install-recommends unzip zip curl wget jq ca-certificates xz-utils libfontconfig1 libx11-6 libxcursor1 libxinerama1 libxrandr2 libxi6 libgl1 libasound2t64 && mkdir -p /workspaces/.stickman-arena-tools/android-sdk /workspaces/.stickman-arena-tools/godot && sudo chown -R vscode:vscode /workspaces/.stickman-arena-tools",
+  "remoteUser": "vscode"
+}

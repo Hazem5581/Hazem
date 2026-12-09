@@ -1,0 +1,14 @@
+.godot/
+.import/
+build/
+android/build/
+local.properties
+private-signing-backup/
+*.jks
+*.keystore
+*.p12
+*.pem
+release-signing.env
+signing-credentials.txt
+keystore.base64
+.ci-secrets/
