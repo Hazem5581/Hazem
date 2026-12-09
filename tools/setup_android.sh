@@ -17,7 +17,17 @@ rm -rf /tmp/cmdline-tools "$ANDROID_HOME/cmdline-tools/latest"
 unzip -q "$ZIP" -d /tmp
 mv /tmp/cmdline-tools "$ANDROID_HOME/cmdline-tools/latest"
 
+set +e
+set +o pipefail
 yes | sdkmanager --sdk_root="$ANDROID_HOME" --licenses >/dev/null
+LICENSE_STATUS="${PIPESTATUS[1]}"
+set -o pipefail
+set -e
+
+if [ "$LICENSE_STATUS" -ne 0 ]; then
+  echo "Android SDK licence acceptance failed with status $LICENSE_STATUS"
+  exit "$LICENSE_STATUS"
+fi
 
 sdkmanager --sdk_root="$ANDROID_HOME" \
   "platform-tools" \
