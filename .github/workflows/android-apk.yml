@@ -48,7 +48,6 @@ jobs:
           key: stickman-arena-godot-4.7.2-android-35-${{ hashFiles('tools/*.sh') }}
 
       - name: Install Godot
-        env:
         run: |
           if [ ! -x "$GODOT_HOME/godot" ]; then
             ./tools/setup_godot.sh
